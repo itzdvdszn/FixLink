@@ -2,7 +2,7 @@
 // FIXLINK LIVE DATA (load AFTER script.js)
 // Real professionals from Supabase + real booking requests
 // =========================================================
-const SHOW_DEMO_WHEN_EMPTY = true; // demo cards only appear while there are no real professionals
+const SHOW_DEMO_WHEN_EMPTY = false
 const PRO_FIELDS = "id,full_name,profession,description,years_experience,location,service_area,availability,starting_price,verified,rating,is_premium";
 let livePros = [], tradeFilter = "", pendingPro = null;
 
@@ -42,7 +42,7 @@ renderPros = function () {
   }).join("");
 };
 
-async function loadLivePros() {
+const { data, error } = await supabaseClient.from("public_professionals").select(PRO_FIELDS)
   try {
     const { data, error } = await supabaseClient.from("professionals").select(PRO_FIELDS)
       .order("is_premium", { ascending: false }).order("rating", { ascending: false });
