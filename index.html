@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <script src="theme.js?v=1"></script>
+<script>try{if(!localStorage.getItem("fixlink_welcomed")&&!/[?&](signup|signin|skip)=/.test(location.search))location.replace("welcome.html")}catch(e){}</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FixLink — Every Service. One Platform.</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -13,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=16">
+<link rel="stylesheet" href="app.css?v=1">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   // Publishable key: safe only if Row Level Security is ON for every table.
@@ -71,7 +73,7 @@
 <div class="progress"><div id="progressBar"></div></div><div class="steps"><span>1 Account</span><span>2 Your work</span></div>
 <form id="proForm" novalidate>
 <section class="form-step active"><h3>Your account</h3><p class="hint">How customers will know you and how we reach you.</p><div class="form-grid">
-<label>Full name *<input name="fullName" required autocomplete="name" placeholder="e.g. Musa Ibrahim"></label><label>Phone number *<input name="phone" required type="tel" autocomplete="tel" placeholder="+234 800 000 0000"></label>
+<label>Full name *<input name="fullName" required autocomplete="name" placeholder="e.g. Musa Ibrahim"></label><label>Business name (optional)<input name="businessName" autocomplete="organization" placeholder="e.g. Adobe’s Glasses"></label><label>Phone number *<input name="phone" required type="tel" autocomplete="tel" placeholder="+234 800 000 0000"></label>
 <label>Email address *<input name="email" required type="email" autocomplete="email" placeholder="you@example.com"></label><label>City / area *<input name="city" required autocomplete="address-level2" placeholder="e.g. Ikeja, Lagos"></label>
 <label>Password *<span class="password-input"><input id="proPassword" name="password" required type="password" minlength="6" autocomplete="new-password" placeholder="At least 6 characters"><button class="password-toggle" type="button" data-target="proPassword">Show</button></span></label><label>Confirm password *<span class="password-input"><input id="proConfirmPassword" name="confirmPassword" required type="password" minlength="6" autocomplete="new-password" placeholder="Repeat your password"><button class="password-toggle" type="button" data-target="proConfirmPassword">Show</button></span><small class="password-match-message" aria-live="polite"></small></label></div></section>
 <section class="form-step"><h3>Your work</h3><p class="hint">What you do and what you charge. Your profile starts as <strong>New</strong>. The ✓ Verified badge is added after FixLink checks your ID.</p><div class="form-grid">
@@ -130,7 +132,7 @@
 <p class="set-version">FixLink · Version 1.0</p>
 </div></div>
 <div class="toast" id="toast"></div>
-<script src="script.js?v=21"></script><script src="live.js?v=2"></script><script src="https://js.paystack.co/v1/inline.js"></script>
+<script src="script.js?v=21"></script><script src="live.js?v=2"></script><script src="greeting.js?v=1"></script><script src="https://js.paystack.co/v1/inline.js"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
 <script>
 window.addEventListener("load",function(){setTimeout(function(){const l=document.getElementById("fixlink-loader");if(l){l.classList.add("hide");setTimeout(()=>l.remove(),700)}},900)});
