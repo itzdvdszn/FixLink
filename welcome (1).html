@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="theme.js?v=1"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welcome to FixLink</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#062b5c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=16">
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body class="welcome-page">
+<main class="welcome-main">
+  <img class="welcome-logo" src="assets/fixlink-logo.png" alt="FixLink">
+  <h1>Welcome to FixLink</h1>
+  <p class="welcome-sub">Every Service. One Platform.</p>
+  <h2 class="welcome-q">How would you like to sign up?</h2>
+  <a class="welcome-card" href="index.html?signup=customer">
+    <span class="wc-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>
+    <span class="wc-t"><strong>Individual</strong><small>I need things fixed</small></span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+  </a>
+  <a class="welcome-card org" href="index.html?signup=professional">
+    <span class="wc-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1-5h14l1 5M5 9v11h14V9M9 20v-6h6v6"/></svg></span>
+    <span class="wc-t"><strong>Organization</strong><small>I offer services</small></span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+  </a>
+  <p class="welcome-foot">Already have an account? <a href="index.html?signin=1">Sign in</a></p>
+  <p class="welcome-foot"><a href="index.html?skip=1">Just browsing</a></p>
+</main>
+<script>document.querySelectorAll('a[href^="index.html"]').forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("fixlink_welcomed","1")}catch(e){}})});if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+</body>
+</html>
