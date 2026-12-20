@@ -1,4 +1,4 @@
-const CACHE = 'fixlink-pwa-v12';
+const CACHE = 'fixlink-pwa-v13';
 
 const CORE = [
   './',
@@ -12,6 +12,10 @@ const CORE = [
   './profile.html',
   './settings.html',
   './pages.css',
+  './app.css',
+  './greeting.js',
+  './welcome.html',
+  './theme.js',
   './styles.css',
   './script.js',
   './manifest.webmanifest',
