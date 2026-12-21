@@ -4,7 +4,7 @@
 // =========================================================
 const SHOW_DEMO_WHEN_EMPTY = false
 const PRO_FIELDS = "id,full_name,profession,description,years_experience,location,service_area,availability,starting_price,verified,rating,is_premium";
-let livePros = [], tradeFilter = "", pendingPro = null;
+let liveRows = [], tradeFilter = "", pendingPro = null;
 
 const toCard = p => ({
   id: p.id, live: true, verified: !!p.verified, premium: !!p.is_premium,
@@ -18,7 +18,7 @@ const toCard = p => ({
 });
 
 getRenderedPros = function () {
-  let all = livePros.map(toCard);
+  let all = liveRows.map(toCard);
   if (!all.length && SHOW_DEMO_WHEN_EMPTY) {
     all = demoPros.map(p => ({ ...p, demo: true, price: distanceBasedPrice(p.price, p.distance) }));
   }
@@ -26,6 +26,7 @@ getRenderedPros = function () {
 };
 
 renderPros = function () {
+  const U = window.fixlinkUI || {};
   const all = getRenderedPros();
   if (!all.length) {
     pg.innerHTML = `<div class="empty-state">No professionals${tradeFilter ? ` for ${esc(tradeFilter)}` : ""} yet. ${tradeFilter ? '<button class="view-all" id="clearTrade" type="button">Show all professionals</button>' : ""}</div>`;
@@ -38,17 +39,17 @@ renderPros = function () {
     const actions = p.demo
       ? `<button class="secondary message-pro" type="button" data-name="${esc(p.name)}" data-trade="${esc(p.trade)}" data-phone="${esc(p.phone || "")}">Message</button><a class="secondary call-pro" href="tel:${esc(p.phone || "")}">☎ Call</a><button class="primary request-pro" type="button">Request</button>`
       : `<button class="primary request-pro" type="button" style="grid-column:1/-1">Request</button>`;
-    return `<article class="pro-card" data-pro-index="${i}" tabindex="0"><div class="pro-image"><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">${badge}</div><div class="pro-body"><h3>${esc(p.name)}</h3><div class="rating">★ ${esc(p.rating)} <span class="meta">(${esc(p.jobs)} jobs)</span></div><div class="meta">⌖ ${esc(p.distance)}</div><div class="meta">◷ ${esc(p.experience)}</div><span class="tag">${esc(p.trade)}</span>${p.premium ? ' <span class="tag" style="background:#fff5d9;color:#a86b00">★ Premium</span>' : ""}<div class="price">From ${esc(p.price)}</div><div class="pro-actions">${actions}</div></div></article>`;
+    return `<article class="pro-card" data-pro-index="${i}" tabindex="0"><div class="pro-image"><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">${badge}</div><div class="pro-body"><h3>${esc(p.name)}</h3><div class="rating">${U.star||"★"}<b>${esc(p.rating)}</b> <span class="meta">(${esc(p.jobs)} jobs)</span></div><div class="meta">${U.pin||""}${esc(p.distance)}</div><div class="meta">${U.clock||""}${esc(p.experience)}</div><span class="tag" data-trade="${esc(p.trade)}">${esc(p.trade)}</span>${p.premium ? ' <span class="tag" style="background:#fff5d9;color:#a86b00">★ Premium</span>' : ""}<div class="price">From ${esc(p.price)}</div><div class="pro-actions"><button class="view-profile" type="button">View Profile ${U.arrow||"→"}</button></div></div></article>`;
   }).join("");
 };
 
-const { data, error } = await supabaseClient.from("public_professionals").select(PRO_FIELDS)
+async function loadLivePros() {
   try {
     const { data, error } = await supabaseClient.from("professionals").select(PRO_FIELDS)
       .order("is_premium", { ascending: false }).order("rating", { ascending: false });
     if (error) throw error;
-    livePros = data || [];
-  } catch (e) { console.error("Could not load professionals:", e); livePros = []; }
+    liveRows = data || [];
+  } catch (e) { console.error("Could not load professionals:", e); liveRows = []; }
   renderPros();
 }
 
