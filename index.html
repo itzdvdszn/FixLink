@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
 <script src="theme.js?v=1"></script>
-<script>try{if(!localStorage.getItem("fixlink_welcomed")&&!/[?&](signup|signin|skip)=/.test(location.search))location.replace("welcome.html")}catch(e){}</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FixLink — Every Service. One Platform.</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=16">
-<link rel="stylesheet" href="app.css?v=1">
+<link rel="stylesheet" href="app.css?v=2">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   // Publishable key: safe only if Row Level Security is ON for every table.
@@ -23,7 +22,7 @@
   const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 </script>
 </head>
-<body>
+<body class="home-page">
 
 <div id="fixlink-loader" role="status" aria-label="Loading FixLink">
   <div class="fixlink-loader-content">
@@ -35,16 +34,17 @@
 </div>
 
 <header class="topbar"><a class="brand-link" id="fixlink-home-brand" href="./" aria-label="FixLink home"><div class="brand"><img src="assets/fixlink-logo.png" alt="FixLink — Every Service. One Platform." class="fixlink-logo"><div class="brand-copy"><span class="brand-text">Fix<span class="brand-accent">Link</span></span><span class="tagline">The right hands, right when you need them</span></div></div></a>
+<nav class="top-nav" aria-label="Main"><a class="active" href="./">Home</a><a href="#services">Services</a><a href="#featured">Professionals</a><a href="info.html#about">About</a></nav>
 <div class="header-actions"><button class="location-btn" id="locationBtn">● <span id="locationText">Lagos</span>⌄</button><button class="install-btn" id="installBtn" hidden>Install App</button><button class="account-btn" id="accountBtn">Sign in</button><button class="create-account-btn" id="createAccountBtn">Create account</button></div></header>
 
 <main>
 <section class="hero"><div class="hero-copy"><h1>Need a Fix?<br><strong>Find a Pro.</strong></h1><p>Connect with trusted plumbers, carpenters and skilled professionals near you — quickly, easily and reliably.</p>
-<div class="searchbar"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Search for a service (e.g. plumber, carpenter, etc.)" aria-label="Search for a service"><button id="useLocation">◉ <span>Use my location</span></button></div>
+<div class="searchbar"><span class="search-field"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="searchInput" type="search" placeholder="Search for a service (e.g. plumber, carpenter, etc.)" aria-label="Search for a service"></span><button id="useLocation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Use my location</span></button></div>
 <div class="quick-chips" id="quickChips" aria-label="Popular searches"><button type="button">Plumber</button><button type="button">Electrician</button><button type="button">Generator repair</button><button type="button">AC repair</button><button type="button">Cleaner</button></div></div></section>
 
-<section class="section" id="services"><div class="section-heading"><h2>What do you need fixed?</h2><button class="view-all" id="viewServices">View all ›</button></div><div class="service-grid" id="serviceGrid"></div></section>
+<section class="section" id="services"><div class="section-heading"><h2>Our Services</h2><button class="view-all" id="viewServices">View All →</button></div><div class="service-grid" id="serviceGrid"></div></section>
 
-<section class="trust-strip" aria-label="Why FixLink"><div><b>♢</b><strong>Verified professionals</strong><small>ID and skill review</small></div><div><b>★</b><strong>Real reviews</strong><small>From completed jobs</small></div><div><b>⌖</b><strong>Nearby experts</strong><small>See who is closest</small></div><div><b>▣</b><strong>Secure payments</strong><small>Paid through Paystack</small></div></section>
+<section class="trust-strip" aria-label="Why FixLink"><div><b><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></b><strong>Verified professionals</strong><small>ID and skill review</small></div><div><b><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></b><strong>Real reviews</strong><small>From completed jobs</small></div><div><b><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></b><strong>Nearby experts</strong><small>See who is closest</small></div><div><b><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></b><strong>Secure payments</strong><small>Paid through Paystack</small></div></section>
 
 <section class="section how-it-works"><div class="section-heading"><h2>How it works</h2></div>
 <div class="how-grid">
@@ -54,11 +54,12 @@
 <div><b>4</b><strong>Track &amp; review</strong><small>Follow your pro and rate the job</small></div>
 </div></section>
 
-<section class="section"><div class="section-heading"><h2>Top professionals near you</h2><button class="view-all" id="viewPros">View all</button></div><div class="pro-grid" id="proGrid"></div></section>
+<section class="section" id="featured"><div class="section-heading"><h2>Featured Professionals</h2><button class="view-all" id="viewPros">View All →</button></div><div class="pro-grid" id="proGrid"></div></section>
+
+<section class="section"><div class="pro-cta"><span class="cta-ic"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l4-4 4 2 4-2 6 5-4 4-4-1-3 3-7-7z"/></svg></span><div class="cta-copy"><h2>Join FixLink today!</h2><p>Get more jobs, grow your business and earn more.</p></div><button type="button" data-open="pro-signup">Become a Professional →</button></div></section>
 
 <section class="section monitoring-section"><div class="section-heading"><div><h2>Track your professionals</h2><p class="section-subtitle">See who is on the way and how close they are getting.</p></div><span class="live-indicator"><i></i> Live updates</span></div><div class="monitoring-grid" id="monitoringGrid"></div></section>
 
-<section class="section"><div class="pro-cta"><h2>Are you a skilled professional?</h2><p>Join FixLink for free and get requests from customers near you.</p><button type="button" data-open="pro-signup">Create a pro profile</button></div></section>
 </main>
 
 <footer class="site-footer"><div class="footer-inner"><div class="footer-brand"><div class="footer-wordmark">FIX<span>LINK</span></div><p>Every Service. One Platform.</p></div>
@@ -131,8 +132,9 @@
 <button class="set-signout" id="settingsSignOut" type="button">Sign out</button>
 <p class="set-version">FixLink · Version 1.0</p>
 </div></div>
+<nav class="bottom-nav" aria-label="Primary"><a class="nav-item active" href="./" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v10H3z"/></svg>Home</a><a class="nav-item" href="search.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</a><a class="nav-item" href="bookings.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>My Bookings</a><a class="nav-item" href="messages.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Messages</a><a class="nav-item" href="profile.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Profile</a></nav>
 <div class="toast" id="toast"></div>
-<script src="script.js?v=21"></script><script src="live.js?v=2"></script><script src="greeting.js?v=1"></script><script src="https://js.paystack.co/v1/inline.js"></script>
+<script src="icons.js?v=1"></script><script src="script.js?v=22"></script><script src="live.js?v=2"></script><script src="greeting.js?v=1"></script><script src="https://js.paystack.co/v1/inline.js"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
 <script>
 window.addEventListener("load",function(){setTimeout(function(){const l=document.getElementById("fixlink-loader");if(l){l.classList.add("hide");setTimeout(()=>l.remove(),700)}},900)});
